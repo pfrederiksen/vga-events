@@ -21,10 +21,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.26.4'
 
@@ -37,7 +37,7 @@ jobs:
           go build -o vga-events-telegram ./cmd/vga-events-telegram
 
       - name: Restore snapshots cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .snapshots
           key: vga-events-snapshots-${{ github.run_id }}
@@ -269,7 +269,7 @@ jobs:
 
       - name: Save snapshots cache
         if: steps.check.outputs.exit_code != '1'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .snapshots
           key: vga-events-snapshots-${{ github.run_id }}
