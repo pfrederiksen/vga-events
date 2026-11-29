@@ -390,7 +390,7 @@ The bot includes multiple security layers:
 
 ## Development
 
-See [CLAUDE.md](CLAUDE.md) for development workflow.
+See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the development workflow, CI, and automation, and [docs/RELEASES.md](docs/RELEASES.md) for the release process.
 
 ## Author
 

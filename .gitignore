@@ -38,3 +38,14 @@ testdata/*.json
 # Local planning documents
 ENHANCEMENTS.md
 TODO.md
+
+# Generated CI reports (never commit)
+report.md
+vuln-check.txt
+vuln-output.txt
+update-summary.md
+security-report.md
+*.sarif
+gosec-report.json
+gosec-output.txt
+coverage.html

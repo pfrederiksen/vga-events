@@ -40,6 +40,29 @@ The `main` branch is protected. All changes must go through pull requests.
 
 7. **Merge after approval** - Once CI passes and PR is approved
 
+## CI and automation
+
+All workflows live in `.github/workflows/`.
+
+| Workflow | Trigger | Purpose |
+|----------|---------|---------|
+| `ci.yml` (CI) | Pushes and pull requests to `main` | `go test -race` with coverage (uploaded to Codecov), `golangci-lint`, build |
+| `security-scan.yml` (Security Scanner) | Pushes and pull requests to `main`, weekly, manual | gosec (SARIF to code scanning), govulncheck, gitleaks |
+| `release.yml` (Release) | Tags matching `v*` | GoReleaser: binaries, GitHub Release, Homebrew tap formula |
+| `telegram-bot.yml` | Hourly, manual | Check for new events and send Telegram notifications |
+| `telegram-bot-commands.yml` | Every 6 hours, manual | Restart the long-polling Telegram command processor |
+| `telegram-daily-digest.yml` | Daily 09:00 UTC, manual | Send daily digests from queued events (`vga-events-bot`) |
+| `telegram-weekly-digest.yml` | Mondays 09:00 UTC, manual | Send weekly digests from queued events (`vga-events-bot`) |
+| `telegram-digest.yml` | Daily and Mondays 09:00 UTC, manual | Digest delivery via `vga-events-telegram` |
+| `telegram-reminders.yml` | Daily 09:00 UTC, manual | Send event reminders |
+| `telegram-weekly-stats.yml` | Sundays 23:59 UTC, manual | Archive the weekly statistics |
+| `health-check.yml` | Daily 10:00 UTC, manual | Fail if the critical Telegram workflows have not run recently |
+| `keep-alive.yml` | 1st and 15th of each month, manual | Re-enable scheduled workflows so GitHub does not disable them for inactivity |
+
+Dependency updates come from Dependabot (`.github/dependabot.yml`): Go modules (minor and patch updates grouped) and GitHub Actions, weekly. Dependabot pull requests run the full CI and security scan like any other pull request.
+
+Workflows must not commit generated reports. Scan and coverage output (`report.md`, `vuln-check.txt`, `*.sarif`, `coverage.out`, and so on) is ignored via `.gitignore`; publish it as a workflow artifact or job summary instead.
+
 ## Testing
 
 - Add tests for new features in `*_test.go` files
