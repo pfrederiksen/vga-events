@@ -1,3 +1,5 @@
+![vga-events](docs/images/header.png)
+
 # vga-events
 
 A simple, reliable CLI tool to check for newly-added VGA Golf state events without logging in.

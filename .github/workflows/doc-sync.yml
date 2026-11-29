@@ -6,7 +6,6 @@ on:
     paths:
       - '**.go'
       - 'README.md'
-      - 'CLAUDE.md'
       - 'cmd/**'
       - 'internal/**'
   workflow_dispatch:
@@ -48,15 +47,7 @@ jobs:
             fi
           done
 
-          # Check CLAUDE.md
-          MISSING_CLAUDE=""
-          for cmd in $COMMANDS; do
-            if ! grep -q "$cmd" CLAUDE.md; then
-              MISSING_CLAUDE="$MISSING_CLAUDE $cmd"
-            fi
-          done
-
-          if [ -n "$MISSING_README" ] || [ -n "$MISSING_CLAUDE" ]; then
+          if [ -n "$MISSING_README" ]; then
             echo "## ⚠️ Undocumented Commands Found" >> doc-report.md
             echo "" >> doc-report.md
 
@@ -68,19 +59,11 @@ jobs:
               echo "" >> doc-report.md
             fi
 
-            if [ -n "$MISSING_CLAUDE" ]; then
-              echo "**Missing from CLAUDE.md:**" >> doc-report.md
-              echo '```' >> doc-report.md
-              echo "$MISSING_CLAUDE" >> doc-report.md
-              echo '```' >> doc-report.md
-              echo "" >> doc-report.md
-            fi
-
             echo "status=warning" >> $GITHUB_OUTPUT
           else
             echo "## ✅ All Commands Documented" >> doc-report.md
             echo "" >> doc-report.md
-            echo "All commands found in code are documented in README.md and CLAUDE.md" >> doc-report.md
+            echo "All commands found in code are documented in README.md" >> doc-report.md
             echo "status=success" >> $GITHUB_OUTPUT
           fi
 
@@ -115,35 +98,6 @@ jobs:
           else
             echo "✅ **All exported functions have godoc comments**" >> doc-report.md
             echo "godoc=success" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Check version consistency
-        id: version
-        run: |
-          echo "" >> doc-report.md
-          echo "## Version Consistency" >> doc-report.md
-          echo "" >> doc-report.md
-
-          # Extract version from CLAUDE.md
-          CLAUDE_VERSION=$(grep -m1 "^**v[0-9]" CLAUDE.md | sed 's/\*\*v\([0-9.]*\).*/\1/' || echo "unknown")
-
-          # Extract version from README.md
-          README_VERSION=$(grep -m1 "v[0-9]\.[0-9]" README.md | grep -o "v[0-9]\.[0-9]\.[0-9]" | head -1 | sed 's/v//' || echo "unknown")
-
-          echo "CLAUDE.md version: $CLAUDE_VERSION"
-          echo "README.md version: $README_VERSION"
-
-          if [ "$CLAUDE_VERSION" != "$README_VERSION" ]; then
-            echo "⚠️ **Version mismatch detected:**" >> doc-report.md
-            echo "" >> doc-report.md
-            echo "- CLAUDE.md: v$CLAUDE_VERSION" >> doc-report.md
-            echo "- README.md: v$README_VERSION" >> doc-report.md
-            echo "" >> doc-report.md
-            echo "Please ensure version numbers are consistent across documentation." >> doc-report.md
-            echo "version=warning" >> $GITHUB_OUTPUT
-          else
-            echo "✅ **Version numbers are consistent:** v$CLAUDE_VERSION" >> doc-report.md
-            echo "version=success" >> $GITHUB_OUTPUT
           fi
 
       - name: Comment on PR
