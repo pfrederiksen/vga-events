@@ -56,7 +56,7 @@ All workflows live in `.github/workflows/`.
 | `telegram-digest.yml` | Daily and Mondays 09:00 UTC, manual | Digest delivery via `vga-events-telegram` |
 | `telegram-reminders.yml` | Daily 09:00 UTC, manual | Send event reminders |
 | `telegram-weekly-stats.yml` | Sundays 23:59 UTC, manual | Archive the weekly statistics |
-| `health-check.yml` | Daily 10:00 UTC, manual | Fail if the critical Telegram workflows have not run recently |
+| `health-check.yml` | Daily 10:00 UTC, manual | Fail if critical Telegram workflows are stale or failing: `telegram-bot.yml` after 8 hours (hourly schedule plus GitHub cron delay), `telegram-bot-commands.yml` after 12 hours (every 6 hours), `telegram-daily-digest.yml` after 32 hours (daily) |
 | `keep-alive.yml` | 1st and 15th of each month, manual | Re-enable scheduled workflows so GitHub does not disable them for inactivity |
 
 Dependency updates come from Dependabot (`.github/dependabot.yml`): Go modules (minor and patch updates grouped) and GitHub Actions, weekly. Dependabot pull requests run the full CI and security scan like any other pull request.

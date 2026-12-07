@@ -16,13 +16,20 @@ jobs:
 
     steps:
       - name: Check critical workflows
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
+            // Thresholds allow ~8 hours of GitHub Actions cron delay on top of
+            // each workflow's schedule. The hourly telegram-bot.yml check used
+            // to use 4 hours, which failed when scheduled runs arrived 3-6
+            // hours apart. telegram-bot-commands.yml runs every 6 hours
+            // (2x interval = 12). telegram-daily-digest.yml is daily at
+            // 09:00 UTC and this job runs at 10:00 UTC, so 32 hours is the
+            // 24-hour interval plus the same 8-hour allowance.
             const workflows = [
-              { name: 'telegram-bot.yml', maxHoursSinceRun: 4 },
-              { name: 'telegram-bot-commands.yml', maxHoursSinceRun: 7 },
-              { name: 'telegram-daily-digest.yml', maxHoursSinceRun: 25 }
+              { name: 'telegram-bot.yml', maxHoursSinceRun: 8 },
+              { name: 'telegram-bot-commands.yml', maxHoursSinceRun: 12 },
+              { name: 'telegram-daily-digest.yml', maxHoursSinceRun: 32 }
             ];
 
             const now = new Date();
