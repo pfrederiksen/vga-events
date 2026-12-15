@@ -24,13 +24,15 @@ jobs:
             // GitHub has delayed its runs by more than 8 hours while every run
             // still succeeded, so its freshness limit is 24 hours. A last run
             // that concluded in failure still fails this check.
-            // telegram-bot-commands.yml runs every 6 hours (2x interval = 12).
+            // telegram-bot-commands.yml runs every 6 hours, but GitHub cron
+            // delays have left gaps of more than 12 hours between successful
+            // runs, so its freshness limit is 24 hours.
             // telegram-daily-digest.yml is daily at 09:00 UTC and this job runs
             // at 10:00 UTC, so 32 hours is the 24-hour interval plus an 8-hour
             // allowance.
             const workflows = [
               { name: 'telegram-bot.yml', maxHoursSinceRun: 24 },
-              { name: 'telegram-bot-commands.yml', maxHoursSinceRun: 12 },
+              { name: 'telegram-bot-commands.yml', maxHoursSinceRun: 24 },
               { name: 'telegram-daily-digest.yml', maxHoursSinceRun: 32 }
             ];
 
