@@ -1,6 +1,6 @@
 module github.com/pfrederiksen/vga-events
 
-go 1.26.4
+go 1.26.12
 
 require (
 	github.com/PuerkitoBio/goquery v1.14.0

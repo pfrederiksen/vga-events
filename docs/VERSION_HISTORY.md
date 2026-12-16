@@ -2,6 +2,11 @@
 
 ## Current Version: v0.8.5
 
+### Unreleased
+
+**Go Toolchain Update**
+- Updated the project and GitHub Actions workflows to use Go `1.26.12`.
+
 ### v0.8.5 (Latest)
 
 **Gist Storage Reliability**
