@@ -1,13 +1,17 @@
 # Version History
 
-## Current Version: v0.8.5
+## Current Version: v0.8.6
 
-### Unreleased
+### v0.8.6 (Latest)
 
-**Go Toolchain Update**
+**Gist Storage Reliability**
+- Gist saves now use the conditional revision checks that the GitHub API supports.
+
+**Go Toolchain and Dependency Updates**
 - Updated the project and GitHub Actions workflows to use Go `1.26.12`.
+- Updated `golang.org/x/crypto` to `0.61.0` and `goquery` to `1.14.0`.
 
-### v0.8.5 (Latest)
+### v0.8.5
 
 **Gist Storage Reliability**
 - Added revision-aware conditional writes so concurrent preference changes fail safely instead of being silently overwritten.
